@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SAMWASS IA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090d18;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #20283a;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #638cff;
+}
+
+nav a {
+    color: #aab4c8;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+main {
+    max-width: 900px;
+    margin: 100px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid #293b65;
+    border-radius: 30px;
+    color: #8baaff;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #6994ff, #a879ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.description {
+    color: #929db2;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: auto;
+}
+
+.chat-box {
+    margin: 45px auto 20px;
+    max-width: 700px;
+    background: #111827;
+    border: 1px solid #293650;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: left;
+}
+
+#messages {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: #1b263b;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    background: #0b1220;
+    border: 1px solid #293650;
+    border-radius: 10px;
+    padding: 15px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+button {
+    background: linear-gradient(135deg, #527fff, #895cff);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.tool {
+    background: #111827;
+    border: 1px solid #293650;
+    color: #c1cbe0;
+    padding: 13px 19px;
+    border-radius: 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.tool:hover {
+    border-color: #648aff;
+}
+
+footer {
+    text-align: center;
+    color: #68748b;
+    padding: 30px 15px;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 18px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    main {
+        margin-top: 65px;
+    }
+
+    .input-area {
+        flex-direction: column;
+    }
+
+    button {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SAMWASS <span>IA</span></div>
+
+    <nav>
+        <a href="#">Início</a>
+        <a href="#tools">Ferramentas</a>
+    </nav>
+</header>
+
+<main>
+
+    <div class="badge">
+        INTELIGÊNCIA ARTIFICIAL
+    </div>
+
+    <h1>
+        O futuro começa<br>
+        com <span>uma ideia.</span>
+    </h1>
+
+    <p class="description">
+        Descobre novas possibilidades com a SAMWASS IA.
+        Uma plataforma inteligente criada para transformar
+        ideias em soluções.
+    </p>
+
+    <div class="chat-box">
+
+        <div id="messages"></div>
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Pergunta alguma coisa..."
+            >
+
+            <button onclick="sendMessage()">
+                Enviar
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="tools" id="tools">
+
+        <button class="tool" onclick="selectTool('Assistente IA')">
+            ✦ Assistente IA
+        </button>
+
+        <button class="tool" onclick="selectTool('Escrita')">
+            ✎ Escrita
+        </button>
+
+        <button class="tool" onclick="selectTool('Estudos')">
+            ◈ Estudos
+        </button>
+
+        <button class="tool" onclick="selectTool('Negócios')">
+            ◉ Negócios
+        </button>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 SAMWASS IA — Todos os direitos reservados.
+</footer>
+
+<script>
+
+function sendMessage() {
+
+    const input = document.getElementById("userInput");
+    const messages = document.getElementById("messages");
+
+    if (input.value.trim() === "") return;
+
+    const message = document.createElement("div");
+
+    message.className = "message";
+
+    message.textContent = "Tu: " + input.value;
+
+    messages.appendChild(message);
+
+    const response = document.createElement("div");
+
+    response.className = "message";
+
+    response.textContent =
+        "SAMWASS IA: A interface está a funcionar! " +
+        "A ligação ao modelo de inteligência artificial " +
+        "será implementada na próxima etapa.";
+
+    messages.appendChild(response);
+
+    input.value = "";
+
+}
+
+function selectTool(name) {
+
+    document.getElementById("userInput").value =
+        "Quero utilizar a ferramenta: " + name;
+
+}
+
+</script>
+
+</body>
+</html>
